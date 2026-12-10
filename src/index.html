@@ -10,11 +10,23 @@
     <p>Velkommen til Hundeklubben!</p>
     <p id="message"></p>
 
-    <h2>Ny bruker</h2>
-    <input id="name" placeholder="Navn">
-    <input id="email" type="email" placeholder="E-post">
-    <input id="password" type="password" placeholder="Passord (minst 6 tegn)">
-    <button id="register-button">Registrer</button>
+    <div id="logged-out">
+        <h2>Ny bruker</h2>
+        <input id="name" placeholder="Navn">
+        <input id="email" type="email" placeholder="E-post">
+        <input id="password" type="password" placeholder="Passord (minst 6 tegn)">
+        <button id="register-button">Registrer</button>
+
+        <h2>Logg inn</h2>
+        <input id="login-email" type="email" placeholder="E-post">
+        <input id="login-password" type="password" placeholder="Passord">
+        <button id="login-button">Logg inn</button>
+    </div>
+
+    <div id="logged-in">
+        <p id="welcome"></p>
+        <button id="logout-button">Logg ut</button>
+    </div>
 
     <script type="module" src="./js/script.js"></script>
 </body>
