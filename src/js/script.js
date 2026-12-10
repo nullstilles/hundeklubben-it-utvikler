@@ -1,5 +1,5 @@
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { doc, setDoc, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
 
 document.getElementById("register-button").onclick = async function () {
@@ -38,6 +38,29 @@ document.getElementById("login-button").onclick = async function () {
 document.getElementById("logout-button").onclick = function () {
     signOut(auth);
 };
+
+document.getElementById("dog-button").onclick = async function () {
+    await addDoc(collection(db, "users", auth.currentUser.uid, "dogs"), {
+        name: document.getElementById("dog-name").value,
+        breed: document.getElementById("dog-breed").value,
+        age: document.getElementById("dog-age").value
+    });
+
+    showDogs();
+};
+
+async function showDogs() {
+    const dogs = await getDocs(collection(db, "users", auth.currentUser.uid, "dogs"));
+    const list = document.getElementById("dog-list");
+    list.innerHTML = "";
+
+    dogs.forEach(function (dogDoc) {
+        const dog = dogDoc.data();
+        const li = document.createElement("li");
+        li.textContent = dog.name + " - " + dog.breed + " - " + dog.age + " år";
+        list.appendChild(li);
+    });
+}
 
 onAuthStateChanged(auth, function (user) {
     document.getElementById("message").textContent = "";
